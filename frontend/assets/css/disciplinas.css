@@ -1,0 +1,348 @@
+/*importa fuentes de Google fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root{
+    --lightpink: #e8ddeb;
+    --strpink: #d84dff; 
+    --pink: #e5beed;
+    --periwinkle: #8c8bc9;
+    --blue: #7C90DB;
+    --lavander: #736B92;
+    --smoky: #7D5C65;
+    --ash: #B6A2A9;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+*{
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--pink);
+}
+
+nav{
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--lavander);
+}
+
+nav div{
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1.7em;
+    transition: background-color 0.2s ease-in,
+                font-size 0.2s ease;
+}
+
+nav div:hover{
+    background-color: var(--strpink);
+    font-size: 1.85em;
+}
+
+nav a{
+    color: black;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+#nombre-mes{
+    text-align: center;
+    margin-top: 100px;
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--smoky)
+}
+
+#contenedor-disciplinas{
+    margin: 100px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#mes-anterior, #mes-siguiente{
+    margin: 50px;
+    background-color: transparent;
+    font-size: 4em;
+    font-weight: bolder;
+    color: var(--smoky);
+    cursor: pointer;
+    transition: color 0.2s ease-out,
+                transform 0.2s ease;
+}
+
+#mes-anterior:hover, #mes-siguiente:hover{
+    color: black;
+    transform: scale(1.5);
+}
+
+.cumplimiento-rutinas{
+    width: 25px;
+    border: solid 2px black;
+}
+
+
+table{
+    margin: 0 auto;
+}
+
+#dias-mes>th:not(.hide){
+    border: solid 2px black;
+    padding: 0 5px;
+}
+
+.contenedor-rutina{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 35px;
+}
+
+.eliminar-rutina{
+    appearance: none;
+    height: 70%;
+    aspect-ratio: 1/1;
+    border: 2px solid var(--lavander);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+
+.desc-rutinas{
+    margin: 0 auto;
+    text-align: center;
+    width: 250px;
+    display: flex;
+    justify-content: center;
+    font-size: 1.1em;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: var(--lightpink);
+    border: solid 2px var(--lavander);
+    outline: none;
+    color: var(--smoky);
+    font-weight: bold;
+    transition: transform 0.1s ease,
+                border 0.1s ease;
+}
+
+.desc-rutinas:focus{
+    transform: scale(1.02);
+    border: solid 2px black;
+}
+
+
+.cumplimiento-rutinas{
+    transition: background-color 0.2s ease-in,
+                border-radius 0.2s ease;
+    cursor: pointer;
+}
+
+.cumplimiento-rutinas:hover{
+    background-color: var(--ash);
+    border-radius: 5px;
+}
+
+.delete-btn{
+    display: block;
+    margin: 15px auto;
+    height: 30px;
+    width: 30px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px red;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+}
+
+.delete-btn:hover{
+    background-color: red;
+    font-size: 0.87em;
+}
+
+.edit-btn{
+    display: block;
+    margin: 15px auto;
+    height: 30px;
+    width: 30px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px yellow;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+}
+
+.edit-btn:hover{
+    background-color: yellow;
+    font-size: 0.87em;
+}
+
+.confirm-btn{
+    display: block;
+    margin: 15px auto;
+    height: 30px;
+    width: 30px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px green;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+}
+
+.confirm-btn:hover{
+    background-color: green;
+    font-size: 0.87em;
+}
+
+
+#modal-disciplina{
+    width: 30vw;
+    left: calc(50vw - 15vw);
+    height: 70vh;
+    top: calc(50vh - 35vh);
+    background-color: var(--periwinkle);
+    padding: 20px;
+    border-radius: 10px;
+    border: solid 2px black;
+}
+
+#form-disciplina{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-cerrar-modal{
+    width: 100%;
+}
+
+.btn-cerrar-modal{
+    display: block;
+    margin-left: auto;
+    background-color: transparent;
+    color: var(--lavander);
+    font-weight: bolder;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-cerrar-modal:hover{
+    color: var(--strpink);
+    transform: scale(1.4);
+}
+
+
+.contenedor-pregunta{
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 10px;
+    padding: 10px;
+    border: solid 4px var(--lavander);
+}
+
+.contenedor-pregunta[seleccion]{
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 10px;
+    border: solid 4px var(--lavander);
+}
+
+.contenedor-pregunta label{
+    font-weight: bold;
+}
+
+.contenedor-pregunta input{
+    padding: 8px;
+}
+
+.contenedor-tipo-disciplina{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.opcion-disciplina{
+    transform: scale(1.4);
+}
+
+#modal-confirmar-eliminar{
+    width: 30vw;
+    left: calc(50vw - 15vw);
+    height: 50vh;
+    top: calc(50vh - 25vh);
+    background-color: var(--periwinkle);
+    padding: 20px;
+    border-radius: 10px;
+    border: solid 2px black;
+}
+
+.detalles{
+    font-size: 0.8em;
+    font-weight: normal;
+    color: var(--smoky)
+}
+
+#contenedor-disciplinas-eliminar{
+    margin: 40px 0;
+}
+
+#modal-avance-disciplina{
+    width: 30vw;
+    left: calc(50vw - 15vw);
+    height: 32vh;
+    top: calc(50vh - 16vh);
+    background-color: var(--periwinkle);
+    padding: 20px;
+    border-radius: 10px;
+    border: solid 2px black;
+}
+
+#modal-eliminar-avance{
+    width: 30vw;
+    left: calc(50vw - 15vw);
+    height: 26vh;
+    top: calc(50vh - 13vh);
+    background-color: var(--periwinkle);
+    padding: 20px;
+    border-radius: 10px;
+    border: solid 2px black;
+}
+
+#avance-faltante{
+    color: var(--smoky);
+    font-size: 0.8em;
+    margin-top: 7px;
+}
+
+/**{
+    border: solid 2px black;
+}*/

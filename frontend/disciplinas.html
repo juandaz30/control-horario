@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="assets/css/disciplinas.css">
+        <title>Disciplinas</title>
+    </head>
+
+    <body>
+        <main>
+            <nav>
+                <div id="calendario"><a href="horario.html">Horario</a></div>
+                <div id="disciplinas"><a href="disciplinas.html">Disciplinas</a></div>
+            </nav>
+            <h2 id="nombre-mes">Fecha</h2>
+            <div id="contenedor-disciplinas">
+                <button type="button" id="mes-anterior">
+                    «
+                </button>
+                <table>
+                    <thead>
+                        <tr id="dias-mes"><th class="hide"></th></tr>
+                    </thead>
+                    <tbody id="contenido-disciplinas">
+                        
+                    </tbody>
+                </table>
+                <button type="button" id="mes-siguiente">
+                    »
+                </button>
+            </div>
+            <dialog id="modal-disciplina">
+                <form id="form-disciplina">
+                    <div class="contenedor-cerrar-modal">
+                        <button class="btn-cerrar-modal" type="button">X</button>
+                    </div>
+                    <div class="contenedor-pregunta">
+                        <label for="descripcion">Descripción de la Disciplina</label>
+                        <input type="text" id="descripcion" 
+                            name="descripcion" required
+                            placeholder="¿Qué disciplina quieres implementar?">
+                    </div>
+                    <div class="contenedor-pregunta" seleccion>
+                        <div class="contenedor-tipo-disciplina">
+                            <label for="disciplina-rutina">Rutina</label>
+                            <input type="radio" id="disciplina-rutina" value="Rutina"
+                                name="opcion-disciplina" class="opcion-disciplina" required>
+                        </div>
+                        <div class="contenedor-tipo-disciplina">
+                            <label for="disciplina-meta">Meta</label>
+                            <input type="radio" id="disciplina-meta" value="Meta"
+                                name="opcion-disciplina" class="opcion-disciplina">
+                        </div>
+                    </div>
+                    <div class="contenedor-pregunta">
+                        <label for="unidad">Unidad</label>
+                        <input type="text" id="unidad" 
+                            name="unidad" required
+                            placeholder="¿En qué unidad se medirá tu meta?">
+                    </div>
+                    <div class="contenedor-pregunta">
+                        <label for="meta">Objetivo de la Meta</label>
+                        <input type="number" id="meta" 
+                            name="meta" min="1" required
+                            placeholder="¿Cuántas unidades necesitas para terminar?">
+                    </div>
+                    <button class="confirm-btn" type="submit"></button>
+                </form>
+            </dialog>
+            <dialog id="modal-confirmar-eliminar">
+                <h3 id="advertencia-eliminar">
+                    ¿Seguro desea eliminar la(s) siguiente(s) disciplina(s)?<br>
+                    <span class="detalles">(Se perderá toda su información relacionada)</span>
+                </h3>
+                <div id="contenedor-disciplinas-eliminar"></div>
+                <div id="contenedor-botones-confirmacion-eliminar" style="display: flex">
+                    <button class="delete-btn"></button>
+                    <button class="confirm-btn"></button>
+                </div>    
+            </dialog>
+            <dialog id="modal-avance-disciplina">
+                <form id="form-avance-disciplina">
+                    <div class="contenedor-cerrar-modal">
+                        <button class="btn-cerrar-modal" type="button">X</button>
+                    </div>
+                    <div class="contenedor-pregunta">
+                        <label for="avance-disciplina">Avance de la disciplina en el día</label>
+                        <input type="number" id="avance-disciplina" min="1"
+                            required
+                            placeholder="¿Cuánto avanzaste en la disciplina? Medida: ">
+                        <p id="avance-faltante">Avance Faltante</p>
+                    </div>
+                    <button class="confirm-btn" type="submit"></button>
+                </form>   
+            </dialog>
+            <dialog id="modal-eliminar-avance">
+                <div class="contenedor-cerrar-modal">
+                    <button class="btn-cerrar-modal" type="button">X</button>
+                </div>
+                <div class="contenedor-pregunta">
+                    <label>¿Deseas eliminar el avance realizado en este día?</label>
+                    <input type="button" id="btn-eliminar-avance" min="1"
+                            class="confirm-btn" required>
+                </div>
+            </dialog>
+        </main>
+        <script src="assets/js/disciplinas.js"></script>
+    </body>
+</html>

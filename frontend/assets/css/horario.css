@@ -1,0 +1,306 @@
+/*importa fuentes de Google fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root{
+    --lightpink: #e8ddeb;
+    --strpink: #d84dff; 
+    --pink: #e5beed;
+    --periwinkle: #8c8bc9;
+    --blue: #7C90DB;
+    --lavander: #736B92;
+    --smoky: #7D5C65;
+    --ash: #B6A2A9;
+}
+
+*{
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--pink);
+}
+
+nav{
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--lavander);
+}
+
+nav div{
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1.7em;
+    transition: background-color 0.2s ease-in,
+                font-size 0.2s ease;
+}
+
+nav div:hover{
+    background-color: var(--strpink);
+    font-size: 1.85em;
+}
+
+nav a{
+    color: black;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+
+#contenedor-dias{
+    padding: 50px;
+    margin: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#mes-anterior, #mes-siguiente{
+    margin: 50px;
+    background-color: transparent;
+    font-size: 4em;
+    font-weight: bolder;
+    color: var(--smoky);
+    cursor: pointer;
+    transition: color 0.2s ease-out,
+                transform 0.2s ease;
+}
+
+#mes-anterior:hover, #mes-siguiente:hover{
+    color: black;
+    transform: scale(1.5);
+}
+
+
+#nombre-mes{
+    padding: 10px;
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--smoky)
+}
+
+#dias th{
+    text-align: center;
+    width: 90px;
+    height: 50px;
+    color: var(--lavander)
+}
+
+
+#dias td:not(.hide){
+    text-align: center;
+    width: 90px;
+    height: 40px;
+    border: solid 2px black;
+    background-color: var();
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+    cursor: pointer;
+}
+
+#dias td:not(.hide):hover{
+    background-color: var(--ash);
+    font-size: 1.2em;
+}
+
+.dia-actual{
+    background-color: var(--periwinkle);
+}
+
+#modal-dia{
+    width: 70vw;
+    left: calc(50vw - 35vw);
+    height: 46vh;
+    top: calc(50vh - 23vh);
+    background-color: var(--periwinkle);
+    padding: 20px;
+    border-radius: 10px;
+    border: solid 2px black;
+}
+
+#hora-seleccionada{
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding: 15px;
+    height: 30px; 
+    font-size: 1.8rem;
+    color: var(--smoky);
+    font-weight: bolder;
+}
+
+#hora-seleccionada>span{
+    flex: 1; /*para que span ocupe la mitad del espacio*/
+}
+
+#contenedor-horas-modal{
+    height: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px
+}
+
+#horas{
+    width: 55%;
+    height: 90%;
+    max-width: 500px;
+}
+
+#horas th{
+    text-align: center;
+    width: 25%;
+    height: 25%;
+    border: solid 2px black;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+    cursor: pointer;
+}
+
+#horas th:hover{
+    background-color: var(--ash);
+    font-size: 1.2em;
+}
+
+
+#contenedor-horas-agg-act{
+    position: relative;
+    height: calc(90% - 20px);
+    flex-grow: 1; /*hace que ocupe todo el espacio sobrante*/
+    margin: 0 auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 10px;
+}
+
+.contenedor-actividad{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: fit-content;
+}
+
+.actividad{
+    width: calc(100% - 100px);
+    font-size: 1.1em;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: var(--lightpink);
+    border: solid 2px var(--lavander);
+    outline: none;
+    color: var(--smoky);
+    font-weight: bold;
+    transition: transform 0.1s ease,
+                border 0.1s ease;
+}
+
+.actividad:focus{
+    transform: scale(1.02);
+    border: solid 2px black;
+}
+
+#input-nueva-tarea{
+    font-weight: normal;
+    color: black
+}
+
+.editar-actividad{
+    height: 30px;
+    width: 30px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px yellow;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease,
+                border 0.2s ease-out;
+}
+
+.editar-actividad:hover{
+    background-color: #ffff65;
+
+}
+
+.confirmar-edicion{
+    height: 30px;
+    width: 30px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px blue;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease,
+                border 0.2s ease-out;
+}
+
+.confirmar-edicion:hover{
+    background-color: blue;
+}
+
+
+.eliminar-actividad{
+    height: 30px;
+    width: 30px;
+    padding-bottom: 1px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    cursor: pointer;
+    border: solid 2px red;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease,
+                border 0.2s ease-out;
+}
+
+.eliminar-actividad:hover{
+    background-color: rgb(255, 62, 62);
+}
+
+
+#btn-agregar-actividad-hora{
+    height: 30px;
+    width: 30px;
+    padding-bottom: 1px;
+    background-color: var(--ash);
+    border-radius: 100%;
+    font-weight: 900;
+    cursor: pointer;
+    border: solid 2px green;
+    transition: background-color 0.2s ease-in-out,
+                font-size 0.2s ease;
+}
+
+#btn-agregar-actividad-hora:hover{
+    background-color: green;
+    font-size: 0.87em;
+}
+
+#informacion-hora{
+    color: var(--lavander);
+    width: 80%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+}
+
+/*
+#modal-dia *{
+    border: solid 2px black;
+}*/
+
+/*#contenedor-dias *, #contenedor-dias{
+    border: solid 2px black
+}*/
