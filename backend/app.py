@@ -3,7 +3,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel      # se encarga de hacer validaciones de la data ingresada en los metodos POST
 import os
-
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__)) # obtiene la ruta de la carpeta actual (backend)
 DB_PATH = os.path.join(BASE_DIR, "data", "data.db") # agrega la ubicación de la bd
@@ -89,6 +90,10 @@ def eliminar_tablas():
     bd.commit()
     bd.close()
 
+# crea la ruta principal (la raíz /) para que dispare el archivo horario.html (para docker)
+@app.get("/")
+def read_root():
+    return FileResponse("frontend/horario.html")
 
 @app.get("/obtener-tareas")     # decorador que define la ruta para el GET
 def obtener_tarea(fecha: str, hora: str):   # función que se ejecuta cuando reciba peticiones, fecha y hora son QUERY PARAMETERS
@@ -309,10 +314,15 @@ def obtener_avance_faltante(disciplina_id: int):
         'data': data
     }
 
+# le dice a FastAPI que reconozca la carpeta del front para archivos CSS y JS
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+
+
+init_bd()
 if __name__ == "__main__":
     # eliminar_tablas()
-    init_bd()
     import uvicorn
-    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)
+    # recibe y responde petición desde cualquier cualquier red o interfaz
+    uvicorn.run("backend.app:app", host="0.0.0.0", port=8000)
     # llama a la base de datos apenas se corre el servidor
 
