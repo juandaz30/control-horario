@@ -124,6 +124,15 @@ table{
     transition: background-color 0.2s ease-in-out;
 }
 
+.eliminar-rutina:hover{
+   background-color: var(--lavander);
+}
+
+.eliminar-rutina:checked{
+   background-color: var(--blue);
+}
+
+
 
 .desc-rutinas{
     margin: 0 auto;

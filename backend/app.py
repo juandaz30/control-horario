@@ -323,6 +323,6 @@ if __name__ == "__main__":
     # eliminar_tablas()
     import uvicorn
     # recibe y responde petición desde cualquier cualquier red o interfaz
-    uvicorn.run("backend.app:app", host="0.0.0.0", port=8000)
+    uvicorn.run("app:app", host="0.0.0.0", port=8000)
     # llama a la base de datos apenas se corre el servidor
 
